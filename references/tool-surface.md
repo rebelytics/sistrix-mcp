@@ -104,7 +104,11 @@ validation step in the historical visibility-loss forensics recipe.
     reflects the subset scraped that day. A sharp ranking shock therefore appears
     as a **smeared multi-day slide** as keywords rotate through the scraping
     schedule, not a clean step. Use **weekly VI for magnitude and event
-    analysis**; never promise event-boundary attribution from daily VI. For
+    analysis**; never promise event-boundary attribution from daily VI. The
+    converse holds when daily VI is read against a search-console click step:
+    a slide starting at or just after the click onset fits a ranking loss on
+    that day, and no matching step on that day is not evidence against a
+    ranking cause. For
     timing an overlapping/ambiguous update, rely on cross-domain / cross-market
     patterns and loss-composition signatures (see the cross-domain
     natural-experiment recipe) rather than daily-VI timing.
@@ -309,8 +313,8 @@ one for its AI sibling.**
   market qualifier), take the **max** as the concept's demand, and report
   **which variant carried it** — the lead string is also the one to target.
   The converse holds too: synonyms that carry the **identical** volume
-  (`hip hop vinyl` = `hip hop vinyl records`, both 700, at last
-  verification) are one cluster value repeated per string, so summing
+  (`trail running shoes` = `trail running shoe`, both 900) are one
+  cluster value repeated per string, so summing
   variants double-counts — a concept's demand is the max over its
   variants, never the sum.
   Read a 10 as "this string isn't the lead", never as "nobody searches
@@ -339,7 +343,7 @@ one for its AI sibling.**
   (search-console data in that market's language, site search, community
   questions).
 - **Small-market modifier strings sit at the floor.** In smaller markets
-  nearly every entity × modifier string (`<artist> vinyl`) can return
+  nearly every entity × modifier string (`<brand> spare parts`) can return
   exactly 10 while the bare entity carries thousands: the floor hides the
   long tail rather than measuring it. Size such demand from first-party
   query data, and report the floor as "below measurement", never as 10.
@@ -524,11 +528,14 @@ one for its AI sibling.**
     as a ranking hint and confirm by fetching.
   - **`view=prompts` gives `brand_found` and `avg_pos` only — no execution
     counts — so per-answer visibility is not derivable from the API.**
-    `brand_found` is a per-question **ever**-flag (true if the brand was named
-    in any single answer at any point in the tracker's window), which is an
-    upper bound on the share of answers naming the brand, not that share. Never
-    present a `brand_found` tally as visibility. The per-answer figure lives
-    only in the Toolbox UI — see
+    `brand_found` is a per-question **presence** flag (true if the brand was
+    named in any single answer within a window the API does not expose), which
+    is an upper bound on the share of answers naming the brand, not that share.
+    Never present a `brand_found` tally as visibility. It is not persistent: at
+    last verification it flipped true → false between two weekly reads of the
+    same prompt string. The window is a scope nobody set and the response does
+    not carry — a default you didn't set is still a filter. The per-answer
+    figure lives only in the Toolbox UI — see
     `sistrix-tracking-strategy-builder/references/sistrix-implementation.md`
     for the UI route and the extraction recipe.
   - **`view=prompts` carries no country and no language, so an API re-read

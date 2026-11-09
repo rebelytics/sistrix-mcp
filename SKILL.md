@@ -1,7 +1,7 @@
 ---
 name: sistrix-mcp
 description: "Companion skill for the SISTRIX MCP server (SEO + AI-visibility data via the SISTRIX API). Load this whenever the user works with SISTRIX through an MCP — pulling Visibility Index, keyword/ranking data, backlinks, competitor sets, domain traffic estimates, or AI Overviews / AI Mode / ChatGPT / Perplexity mentions, sources and trackers. Also load for SISTRIX Optimizer project work (project rankings, onpage crawls) and any cross-market comparison or report built on SISTRIX data. Trigger on mentions of Sichtbarkeitsindex, ai_check/ai_tracker, the domain/keyword/links/project tools and their view parameters, or older ai_entity/ai_top/domain_/keyword_ names — even when the tools aren't named but SISTRIX data is clearly needed. Teaches the real behaviour of the MCP, including response-shape quirks and the gotchas tool descriptions omit."
-version: 1.9.0
+version: 1.10.0
 license: CC-BY-4.0
 metadata:
   author: Eoghan Henn and contributors
@@ -195,9 +195,10 @@ Before running SISTRIX MCP calls, verify:
 7. **Credit budget** agreed with the user for broad exploration.
 8. **AI-visibility reporting:** branded and discovery prompts separated before
    any share-of-voice claim; `ai_tracker view=prompts` deduped before tallying;
-   `brand_found` never presented as visibility (it is a per-question ever-flag,
-   and the API carries no execution counts — take the per-answer share from the
-   UI route in
+   `brand_found` never presented as visibility (it is a per-question presence
+   flag within a window the API does not expose, observed to flip true → false
+   between two weekly reads of the same prompt string, and the API carries no
+   execution counts — take the per-answer share from the UI route in
    `sistrix-tracking-strategy-builder/references/sistrix-implementation.md`);
    no causal "X drives AI visibility" claim without a divergence case and a
    stated n/confounds. (See "AI visibility — branded vs discovery" and the

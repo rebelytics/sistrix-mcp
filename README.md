@@ -2,6 +2,8 @@
 
 Open-source **companion skill for the SISTRIX MCP server** — SEO and AI-visibility data via the SISTRIX API. Load it into any MCP-capable AI agent (Claude, Cursor, Codex, n8n, etc.) alongside a connected SISTRIX MCP.
 
+Part of the [Open Skill Library](https://github.com/rebelytics/one-skill-to-rule-them-all/blob/main/OPEN-SKILL-LIBRARY.md), the open-source agent skills maintained with Task Observer.
+
 ## What this skill does
 
 A field guide to how the SISTRIX MCP tools actually behave — parameter rules, inconsistent response shapes, error patterns and token-cost traps — so a session using the MCP is structured and avoids the common mistakes. It does not replace the MCP's own tool descriptions; it adds the operational knowledge those descriptions omit: the mental model of the tool families, universal parameter rules, a tool-family reference with a legacy-name mapping table, response-shape rules, an error taxonomy, workflows and analysis recipes, the branded-vs-discovery rule for AI-visibility reporting, and a pre-flight checklist.

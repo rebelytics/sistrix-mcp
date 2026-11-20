@@ -1,11 +1,11 @@
 ---
 name: sistrix-mcp
 description: "Companion skill for the SISTRIX MCP server (SEO + AI-visibility data via the SISTRIX API). Load this whenever the user works with SISTRIX through an MCP — pulling Visibility Index, keyword/ranking data, backlinks, competitor sets, domain traffic estimates, or AI Overviews / AI Mode / ChatGPT / Perplexity mentions, sources and trackers. Also load for SISTRIX Optimizer project work (project rankings, onpage crawls) and any cross-market comparison or report built on SISTRIX data. Trigger on mentions of Sichtbarkeitsindex, ai_check/ai_tracker, the domain/keyword/links/project tools and their view parameters, or older ai_entity/ai_top/domain_/keyword_ names — even when the tools aren't named but SISTRIX data is clearly needed. Teaches the real behaviour of the MCP, including response-shape quirks and the gotchas tool descriptions omit."
-version: 1.10.0
 license: CC-BY-4.0
 metadata:
   author: Eoghan Henn and contributors
   source: https://github.com/rebelytics/sistrix-mcp
+  version: "1.11.0"
 ---
 
 # SISTRIX MCP Companion
@@ -429,7 +429,8 @@ And three more, all about reading a response for more than it says:
   `ai_tracker view=prompts` can return the same prompt several times in one
   response with different tags and `brand_found`, so row position and row
   count are not identity at all. Key any before/after comparison on a
-  **natural key** — the keyword string, the prompt string, `domain`,
+  **natural key** — the keyword string, the prompt string (returned
+  lowercased: case-fold the other side too, §3.5), `domain`,
   `url.from`/`url.to` — deduplicate first, and diff the substantive fields
   explicitly rather than inferring change from set membership. An unstable
   key manufactures a difference in exactly the operation used to detect

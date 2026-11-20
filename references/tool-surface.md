@@ -513,6 +513,12 @@ one for its AI sibling.**
   mentions, brands: [...]}`). **Note: `prompts` AND the `sources_*` views both
   nest under a top-level `source` key** — don't key off the field name, key off
   the view you asked for.
+  - **`view=prompts` returns `prompt` lowercased** (observed on one tracker
+    at last verification: proper nouns and brand casing included, while the
+    uploaded texts were mixed case). Case-fold and trim both sides before
+    any join against upload files or earlier pulls; an exact-match join
+    reports every prompt as missing, and a dedupe across two sources
+    doubles every row.
   - **`brands` on a source row is answer-level, and it is not a clean entity
     list.** It is computed over the **citing answers**, not over the source
     page, so it says nothing about what the cited URL contains. Worse, the

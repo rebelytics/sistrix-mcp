@@ -252,6 +252,15 @@ validation step in the historical visibility-loss forensics recipe.
     response). Know both routes before declaring the data unavailable.
 - `keyword view=metrics` — the one-call summary: {competition (0–100), cpc,
   traffic, clicks, desktop_distribution, mobile_distribution}.
+  - **A competition of 0 (here or from `view=competition`) is a thin-data
+    reading until `keyword view=seo` (unfiltered) returns a SERP for the
+    same country.** The zero co-occurs with a floor-level volume and no
+    stored SERP (`Error (1000)`), so it
+    means "nothing to compute from", not "uncontested" — observed on one
+    project at last verification. The shape (invented figures): a
+    garden-tool term reads competition 0, traffic 50 and no SERP in one
+    country, and competition 38, traffic 1,800 and a full top 10 in another.
+    Never filter or rank a keyword list by competition = 0 as easy wins.
 - `keyword view=competition` — just {competition}.
 - `keyword view=searchintent` — {intent_website, intent_know, intent_visit,
   intent_do}. **These are four independent 0–100 scores, NOT a distribution —

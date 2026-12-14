@@ -185,8 +185,8 @@ follow the sequence and its verification rules:
 2. **Decompose with before/after point-in-time calls.**
    `domain view=ranking_distribution` (standard/VI-bearing set) + `domain view=kwcount`
    (extended index) at dates either side of the drop. Expect contradictions:
-   page-1 counts can crater (e.g. 20→3, top-100 ~2,990→~490) while the extended
-   kwcount stays flat (83k→87k). Both are correct for their dataset — **name the
+   page-1 counts can crater (invented figures: 40→6 on page 1, top-100 ~3,000→~600)
+   while the extended kwcount barely moves (~60k→~62k). Both are correct for their dataset — **name the
    dataset behind every number you report.**
    **Before comparing any keyword count across dates, pull the same series
    for a few unrelated peer domains over the same dates.** A synchronous

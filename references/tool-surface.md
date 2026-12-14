@@ -79,8 +79,8 @@ computed over SISTRIX's **standard (VI-bearing) keyword set**;
 `domain view=kwcount` and `keyword_domain_seo` draw on the much larger
 **extended index** full of zero-volume long-tail. Numbers across these tools
 can flatly contradict each other (e.g. after an update: page-1 keywords
-collapsing 20→3 in `domain view=ranking_distribution` while `domain view=kwcount`
-stays flat at ~85k). That's not a bug — name the dataset behind each number
+collapsing from dozens to a handful in `domain view=ranking_distribution` while
+`domain view=kwcount` stays flat in the tens of thousands). That's not a bug — name the dataset behind each number
 before comparing anything across tools.
 
 **UI exports and the API are different universes too.** A SISTRIX Toolbox UI
@@ -514,8 +514,8 @@ one for its AI sibling.**
   calls discovering this, and don't promise a per-prompt SOV the data can't
   support — for tracker prompts the only competitor SOV the MCP exposes is the
   `ai_tracker competitors` aggregate (see its caveats below).
-- `ai_topicresearch` — *from the announced schema, not yet exercised
-  against the live server.* Which topics people discuss with AI chatbots
+- `ai_topicresearch` — exercised once per view at last verification.
+  Which topics people discuss with AI chatbots
   around a keyword. `view` (required): `overview` (aggregate for a
   `keyword`: number of topics, average dialog length, journey-stage and
   intent distribution), `list` (the individual topics for a `keyword`,
@@ -536,8 +536,20 @@ one for its AI sibling.**
   - **The schema states that `view=list` costs 1 credit per returned
     topic**, so `limit` sets the price of the call. Agree the credit budget
     with the user before a broad list pull (§5, credits).
-  - The announced schema carries no `country` parameter on this tool,
-    although §2 describes `country` for the `ai_*` family.
+  - `country` (upper-case ISO code) is a `view=list` filter only; omit it
+    for all countries. A topic's text comes back in the language of its
+    market whether or not `country` is passed — observed with a German
+    keyword, where adding a country returned the same topic.
+  - Shapes, as returned: `overview` → `total_topics`, `dialog_length`,
+    `journey_stages`, `intents` (each a one-element list wrapping the
+    value or a list of `{…, percent}` rows); `list` → `topic: [{topic,
+    description, topic_label, search_volume, dialog_length, journey_stage,
+    intent, intent_detail}]`, where `topic_label` is an opaque hex string;
+    `topic` → one `topic` row (adds `buyer_persona`, `emotional_driver`,
+    `next_likely_prompt`, `next_best_action`), `unasked_questions`
+    (question strings nested two lists deep), `brands` (can be `[[]]`) and
+    `prompts` grouped per `model` (`ai_mode`, `chatgpt`, `ai_overviews`,
+    `gemini`, `copilot`, `perplexity`). Unwrap the nesting before counting.
   - An overview returning 0 topics is a coverage reading — see the
     `ai_topicresearch` note in §3.3.
 - `ai_tracker` — per-tracker views. Pass the tracker hash as `project` (the
@@ -687,13 +699,13 @@ one for its AI sibling.**
   `SISTRIX API Error (1000): no result`. That's a **data-availability** signal,
   not a broken tool — confirm the project actually runs onpage crawls before
   concluding the tool failed. Shapes below are **verified** against a completed
-  crawl of a large e-commerce site (~138k pages). Note that nearly every tool
+  crawl of a large e-commerce site (six-figure page count). Note that nearly every tool
   nests the rows under a per-tool key inside an `optimizer.project` (or
   `optimizer.onpage.*`) envelope — read the actual key, don't assume `result`.
   - `project_onpage view=overview` → `{optimizer.onpage.overview: [{time, pages,
     error, warnings, notice}]}`. One row = the latest crawl's totals. There is a
     **third severity tier, `notice`**, alongside `error`/`warnings` — by far the
-    largest bucket in practice (here 69,963 notices vs 3,116 errors). Despite
+    largest bucket in practice (there, notices outnumbered errors by more than an order of magnitude). Despite
     its tool description ("error/warning totals"), it does surface notices.
   - `project_onpage view=crawl` → a **bare top-level array** of
     `{type, name, count}`, `type` ∈ `error` | `warning` | `notice`. The `name`

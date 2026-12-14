@@ -171,6 +171,14 @@ validation step in the historical visibility-loss forensics recipe.
   `domain view=kwcount_top10` — subset ranking in the top 10. Both take
   `history=true`. `domain view=kwcount` also accepts a historical `date` param
   (not in all schema docs) for point-in-time counts.
+  - **The undated `kwcount` can disagree with its own history.** On one
+    project at last verification, the undated value sat far above the
+    same week's `history=true` value, while that history value matched the
+    row count of the undated `keyword_domain_seo` pull. Quote the dated
+    history value, with its date.
+  - **A count series across a year needs the peer check in the forensics
+    recipe (§7.2, step 2)**: the stored ranking depth can change, and the
+    count moves with it.
 - `domain view=ranking_distribution` — share/count of keywords by results page
   (`page01`..`page10`); `percent=true` for shares. Also accepts a historical
   `date` param for point-in-time distributions (standard keyword set — the
@@ -220,6 +228,17 @@ validation step in the historical visibility-loss forensics recipe.
     `VIDEO`), not lowercase snake_case. An invalid value throws a **server-side
     `Error (1007): invalid SERP-Feature` that does NOT list the valid values** —
     look the tokens up with `keyword view=serpfeatures` first.
+  - **Historic AI Overview presence: `serp_feature=AI_ANSWER` with `date`.**
+    Unlike the `ai_answer` flag above, this filter was applied on one
+    project at last verification: each date returned a different keyword
+    subset, and a date before AI Overviews launched in that market returned
+    nothing. It is the route to "which of the domain's keywords showed an AI
+    Overview at a past date", which `keyword view=serpfeatures` cannot give
+    (it ignores `date`, §3.3). Run the pre-launch date first in each new
+    market as the negative control. **Depth caveat:** a keyword where the
+    domain ranked deep showed the feature in `serpfeatures` and was missing
+    from the filtered pull, so the filter may cover only the top ranks.
+    Report the share over top-10 keywords and state that bound.
   - `from_pos`/`to_pos` works correctly for position-range / striking-distance
     filtering.
   - **Undocumented `date` param, honoured for historical pulls** — but dated
@@ -250,6 +269,11 @@ validation step in the historical visibility-loss forensics recipe.
     historical positions **are** retrievable via the domain-centric extended-index
     route `keyword_domain_seo` with `date` + `search` (single-row bare-object
     response). Know both routes before declaring the data unavailable.
+  - **The two routes can give different positions for the same domain and
+    keyword** (reported from one session at last verification, several
+    places apart). Quote any single position with the view and the date
+    that produced it, and check a position bound for a slide against the
+    live SERP or a dated call first.
 - `keyword view=metrics` — the one-call summary: {competition (0–100), cpc,
   traffic, clicks, desktop_distribution, mobile_distribution}.
   - **A competition of 0 (here or from `view=competition`) is a thin-data
@@ -288,7 +312,8 @@ validation step in the historical visibility-loss forensics recipe.
   feature types. **It ignores `date`**: the output was identical with and
   without a past date at last verification, so it cannot show whether a
   feature spread over a period. `keyword view=seo history=true` returns
-  positions without dates, so it cannot either.
+  positions without dates, so it cannot either. For AI Overviews, the dated
+  route is `keyword_domain_seo serp_feature=AI_ANSWER` (§3.2).
 - `keyword view=traffic` — {traffic, clicks, country}. No `history` param;
   use `show_all=true` for the timeline and `show_all_countries=true` for
   cross-country volume. **`show_all_countries=true` is a heavy payload** —
@@ -296,6 +321,10 @@ validation step in the historical visibility-loss forensics recipe.
   (e.g. `th`, `nz`, `tw` appear more than once), and codes **outside** the
   documented 52-code SEO set (`kr`, `li`, `ba`, `al`, `ge`, `by`, `hk`, …).
   Sort by traffic and filter client-side before using it.
+  - **The undated `traffic` value is neither the latest month nor the
+    12-month mean** (reported from one session at last verification: it sat
+    between the two). Where a dated figure matters, quote a month from the
+    `show_all=true` timeline with its month, and name the view.
 - `keyword view=traffic_estimation` — estimated clicks per SERP position.
 
 **Coverage is not demand — three readings, two for the `keyword` family and

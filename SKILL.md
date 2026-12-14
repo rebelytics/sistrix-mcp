@@ -5,7 +5,7 @@ license: CC-BY-4.0
 metadata:
   author: Eoghan Henn and contributors
   source: https://github.com/rebelytics/sistrix-mcp
-  version: "1.12.0"
+  version: "1.13.0"
 ---
 
 # SISTRIX MCP Companion
@@ -198,15 +198,18 @@ Before running SISTRIX MCP calls, verify:
    `brand_found` never presented as visibility (it is a per-question presence
    flag within a window the API does not expose, observed to flip true → false
    between two weekly reads of the same prompt string, and the API carries no
-   execution counts — take the per-answer share from the UI route in
+   execution counts — take the per-answer share, and any per-prompt time
+   series or before/after-an-event read, from the UI routes in
    `sistrix-tracking-strategy-builder/references/sistrix-implementation.md`);
    no causal "X drives AI visibility" claim without a divergence case and a
    stated n/confounds. (See "AI visibility — branded vs discovery" and the
    causal-method discipline.)
 9. **Historical (`date`) analysis:** undated control call run before trusting
    any before/after diff; dataset (standard vs extended index) named behind
-   every number; current rankings cross-checked before any "lost keywords"
-   claim reaches a stakeholder. (See the historical forensics recipe.)
+   every number; peer domains checked for a synchronous step before any
+   keyword count is compared across dates; current rankings cross-checked
+   before any "lost keywords" claim reaches a stakeholder. (See the
+   historical forensics recipe.)
 10. **Single-domain series read as a business trend:** every domain and host
     that carried the market in the window pulled and combined before the shape
     of any one `domain view=visindex` curve is called a loss, a recovery or

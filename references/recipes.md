@@ -80,7 +80,8 @@ A "keyword count halved" headline overstates the visibility impact when the lost
 keywords were low-VI deep-ranking long-tail — the decomposition tells you which.
 For drops in the past (update post-mortems), use the historical forensics
 recipe below. Before calling the decline the domain's own — or the sector's —
-run the peer control sized to that claim (7.3, rule 4).
+run the peer control sized to that claim (7.3, rule 4); before reading a
+count series across a year, run the depth check in 7.2, step 2.
 
 **Striking-distance / quick wins.** `keyword_domain_seo from_pos=11 to_pos=20`
 (+ `domain view=opportunities`) for near-page-1 terms, sized with
@@ -93,7 +94,10 @@ paired with per-country `domain view=visindex` to spot under-served markets.
 
 **AI × classic bridge.** `keyword_domain_seo` (`serp_feature` / `ai_answer`) +
 `ai_check view=sources` to see where existing rankings co-occur with AI answers and
-who gets cited (mind the `ai_answer`-verification caveat).
+who gets cited (mind the `ai_answer`-verification caveat). For a past date,
+use `serp_feature=AI_ANSWER` with `date` (§3.2, with its controls); a loss
+across that period is split into AI Overview loss and ranking loss per 7.2,
+step 7.
 
 **AI share-of-voice + citation target list.** `ai_tracker` competitors (share of
 voice, with the branded-vs-discovery caveat) + `sources_domains` (which
@@ -184,6 +188,17 @@ follow the sequence and its verification rules:
    page-1 counts can crater (e.g. 20→3, top-100 ~2,990→~490) while the extended
    kwcount stays flat (83k→87k). Both are correct for their dataset — **name the
    dataset behind every number you report.**
+   **Before comparing any keyword count across dates, pull the same series
+   for a few unrelated peer domains over the same dates.** A synchronous
+   step across unrelated domains is a change in how deep SISTRIX stores
+   rankings, not a change in the world; on one project at last
+   verification every peer's extended-index count stepped down together
+   while the top-10 counts stayed comparable. Where peers step together,
+   compare `kwcount_top10` (or top-3 counts) only and say why. On the same
+   project, the top-10 rows of a dated `keyword_domain_seo` pull matched `kwcount_top10` for
+   that date exactly, so the keyword list behind a top-10 count is
+   retrievable. This is an instrument check, so a few peers suffice; a
+   sector-wide claim still needs the peer set of 7.3, rule 4.
 3. **Dated keyword pulls = qualitative samples only.** `keyword_domain_seo` with
    `date` is position-sorted over the extended index; the top rows are
    zero-volume ultra-long-tail that updates don't touch, so before/after top-N
@@ -228,6 +243,13 @@ follow the sequence and its verification rules:
    between snapshots — needs the live check, not the phrasing: the failure
    shape is "today not in the top 100" written from the snapshot while the
    domain sat on page one in a live search.
+7. **Separate AI Overview click loss from ranking loss.** Where clicks fell
+   further than rankings explain, pull `keyword_domain_seo` at dates either
+   side of the loss, with and without `serp_feature=AI_ANSWER` (§3.2). Split
+   the keywords into those that held their top-10 position and gained an AI
+   Overview — click loss without ranking loss — and those that lost their
+   ranking. Report the two counts separately: one "lost traffic" figure
+   blends two causes with different remedies.
 
 ### 7.3 Recipe: Cross-domain natural experiment (update attribution across a portfolio)
 

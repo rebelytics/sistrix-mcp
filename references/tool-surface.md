@@ -514,7 +514,7 @@ one for its AI sibling.**
   calls discovering this, and don't promise a per-prompt SOV the data can't
   support — for tracker prompts the only competitor SOV the MCP exposes is the
   `ai_tracker competitors` aggregate (see its caveats below).
-- `ai_topicresearch` — exercised once per view at last verification.
+- `ai_topicresearch` — exercised on each view at last verification.
   Which topics people discuss with AI chatbots
   around a keyword. `view` (required): `overview` (aggregate for a
   `keyword`: number of topics, average dialog length, journey-stage and
@@ -535,11 +535,27 @@ one for its AI sibling.**
     `decision` | `retention`); paginate with `limit` / `page`.
   - **The schema states that `view=list` costs 1 credit per returned
     topic**, so `limit` sets the price of the call. Agree the credit budget
-    with the user before a broad list pull (§5, credits).
-  - `country` (upper-case ISO code) is a `view=list` filter only; omit it
+    with the user before a broad list pull (§5, credits). The schema states
+    no cost for `view=topic`: quote one only from SISTRIX's documentation,
+    never as an estimate.
+  - `country` (ISO code; lowercase worked on `view=list` at last
+    verification, as did upper-case) is a `view=list` filter only; omit it
     for all countries. A topic's text comes back in the language of its
     market whether or not `country` is passed — observed with a German
     keyword, where adding a country returned the same topic.
+  - **`view=overview` takes no country, so it cannot confirm coverage in
+    one market**: a healthy overview count can sit beside a market whose
+    list returns only another language's topics. Check coverage with a
+    country-filtered `view=list` at a small `limit`.
+  - **A country-filtered list can still return another market's topic**
+    (observed at last verification). Check each topic's market from its
+    label and description before using it for that market.
+  - **One topic's prompt library is small**: at last verification a few
+    prompts per model across several models. A set of a hundred prompts
+    takes several topics, and more once filtering has run.
+  - **Topic-view prompts are lowercase and carry no tags**, and some
+    carry broken placeholders (a sentence ending "in ?" where a name was
+    meant to sit). Filter and re-case before any write.
   - Shapes, as returned: `overview` → `total_topics`, `dialog_length`,
     `journey_stages`, `intents` (each a one-element list wrapping the
     value or a list of `{…, percent}` rows); `list` → `topic: [{topic,
@@ -551,7 +567,9 @@ one for its AI sibling.**
     `prompts` grouped per `model` (`ai_mode`, `chatgpt`, `ai_overviews`,
     `gemini`, `copilot`, `perplexity`). Unwrap the nesting before counting.
   - An overview returning 0 topics is a coverage reading — see the
-    `ai_topicresearch` note in §3.3.
+    `ai_topicresearch` note in §3.3. A two-word keyword can return 0
+    topics, or Error 1000 on `view=list`, where its one-word parent term
+    is covered: retry with the parent before reporting a gap.
 - `ai_tracker` — per-tracker views. Pass the tracker hash as `project` (the
   value comes from `ai_tracker_overview`'s `hash` field; the parameter name and
   the field name differ). `view`: `prompts`

@@ -5,7 +5,7 @@ license: CC-BY-4.0
 metadata:
   author: Eoghan Henn and contributors
   source: https://github.com/rebelytics/sistrix-mcp
-  version: "1.13.1"
+  version: "1.14.0"
 ---
 
 # SISTRIX MCP Companion

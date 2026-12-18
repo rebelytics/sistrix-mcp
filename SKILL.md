@@ -1,11 +1,11 @@
 ---
-name: sistrix-mcp
+name: "sistrix-mcp"
 description: "Companion skill for the SISTRIX MCP server (SEO + AI-visibility data via the SISTRIX API). Load this whenever the user works with SISTRIX through an MCP — pulling Visibility Index, keyword/ranking data, backlinks, competitor sets, domain traffic estimates, or AI Overviews / AI Mode / ChatGPT / Perplexity mentions, sources and trackers. Also load for SISTRIX Optimizer project work (project rankings, onpage crawls) and any cross-market comparison or report built on SISTRIX data. Trigger on mentions of Sichtbarkeitsindex, ai_check/ai_tracker, the domain/keyword/links/project tools and their view parameters, or older ai_entity/ai_top/domain_/keyword_ names — even when the tools aren't named but SISTRIX data is clearly needed. Teaches the real behaviour of the MCP, including response-shape quirks and the gotchas tool descriptions omit."
 license: CC-BY-4.0
 metadata:
   author: Eoghan Henn and contributors
   source: https://github.com/rebelytics/sistrix-mcp
-  version: "1.14.0"
+  version: "1.15.0"
 ---
 
 # SISTRIX MCP Companion
@@ -83,9 +83,14 @@ and vice versa — they're used by different tool families).
   confidently-wrong results. Validate the code client-side before calling;
   never rely on an error to catch it. SISTRIX uses **`uk`, not `gb`** (a `gb`
   request is silently mis-served).
-- **AI tools and country** — `ai_*` accept the same codes (upper- or lowercase),
-  or omit `country` entirely to aggregate across all countries
-  (`ai_topicresearch` takes it on `view=list` only).
+- **AI tools and country** — `ai_*` accept the same codes (upper- or
+  lowercase). Omitting `country` aggregates across all countries on
+  `ai_check` and `ai_tracker` — but **not on `ai_topicresearch`, where
+  omitting it selects Germany** on both `view=list` and `view=topic`, and
+  where `view=overview` ignores the parameter altogether (§3.5). Treat
+  "omit it for a global aggregate" as a per-tool claim to test, never a
+  family-wide default: the two behaviours are indistinguishable from
+  inside a single-market result.
 - **Pagination is inconsistent.** Some tools use `limit` + `offset`
   (domain view=traffic_estimation, keyword_domain_seo, domain view=opportunities,
   links view=list, project view=ranking, project_onpage view=urls/issue). Others use `limit` +

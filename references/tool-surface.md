@@ -538,15 +538,37 @@ one for its AI sibling.**
     with the user before a broad list pull (§5, credits). The schema states
     no cost for `view=topic`: quote one only from SISTRIX's documentation,
     never as an estimate.
-  - `country` (ISO code; lowercase worked on `view=list` at last
-    verification, as did upper-case) is a `view=list` filter only; omit it
-    for all countries. A topic's text comes back in the language of its
-    market whether or not `country` is passed — observed with a German
-    keyword, where adding a country returned the same topic.
-  - **`view=overview` takes no country, so it cannot confirm coverage in
-    one market**: a healthy overview count can sit beside a market whose
-    list returns only another language's topics. Check coverage with a
-    country-filtered `view=list` at a small `limit`.
+  - **`country` applies to `view=list` AND `view=topic`, and omitting it
+    selects Germany rather than aggregating.** Lowercase and upper-case
+    both worked at last verification. A `view=list` call with no `country`
+    returned German topics identical to the same call with `country=de` —
+    same labels, same volumes — so the schema's "omit it for all countries"
+    does not describe the observed behaviour.
+  - **`topic_label`s are market-scoped, and the error misdirects.** A label
+    taken from a `country=uk` list answers **error 6000, "entity not
+    found"**, on `view=topic` unless the same `country` is passed; a label
+    from a no-country list resolves without one, because Germany is the
+    default. The symptom points at the label, the cause is the missing
+    argument. Where a label's market is unknown, re-run `view=list` with
+    the intended `country` and take the label from that result.
+  - **Why an earlier reading of this parameter was wrong, as a warning
+    about scope claims generally.** It recorded `view=list` only, with
+    omission as a global aggregate, and it was taken from a German keyword
+    where passing a country returned the same topics. That control cannot
+    separate "the parameter is ignored" from "the parameter defaults to
+    this market", and both readings fit the data. Test any scope claim in a
+    market other than the tool's default, and prefer stating a default over
+    stating an absence: "omitting it selects X" survives the vendor adding
+    markets, "takes it on view=list only" does not.
+  - `brands` on `view=topic` is sparsely populated — empty on most of the
+    topics exercised at last verification, with a single brand on one. Size
+    any competitor reading from the field's own coverage before using it.
+  - **`view=overview` accepts `country` and ignores it, so it cannot
+    confirm coverage in one market**: the same keyword with and without a
+    country returned identical payloads at last verification, down to the
+    topic total — the silent no-op tell (§10). A healthy overview count can
+    sit beside a market whose list returns only another language's topics.
+    Check coverage with a country-filtered `view=list` at a small `limit`.
   - **A country-filtered list can still return another market's topic**
     (observed at last verification). Check each topic's market from its
     label and description before using it for that market.
